@@ -1,0 +1,33 @@
+# More info at https://github.com/ollama/ollama/blob/main/docs/docker.md
+services:
+  ollama:
+    container_name: ollama
+    image: ollama/ollama:latest
+    ports:
+      - "11434:11434"
+    environment:
+      TZ: 'Europe/Zurich'
+      # Model(s) pulled at startup, separated by blank
+      OLLAMA_MODELS_TO_PULL: 'granite4.1:8b'
+      # Keep model loaded in memory (default 5m)
+      OLLAMA_KEEP_ALIVE: '30m'
+    entrypoint: [ "/bin/sh", "/entrypoint.sh" ]
+    volumes:
+      # Models are stored here and survive container upgrades
+      - 'D:/dockerFs/ollama:/root/.ollama'
+      - './entrypoint.sh:/entrypoint.sh:ro'
+    healthcheck:
+      test: [ "CMD", "ollama", "list" ]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+    # Uncomment to use an NVIDIA GPU (requires NVIDIA Container Toolkit)
+    #deploy:
+    #  resources:
+    #    reservations:
+    #      devices:
+    #        - driver: nvidia
+    #          count: all
+    #          capabilities: [ gpu ]
+    restart: unless-stopped

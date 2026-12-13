@@ -19,6 +19,11 @@ Podman is only available in version<3, this container will encapsulate the build
 
 https://en.wikipedia.org/wiki/Pi-hole
 
+## [ollama](./ollama/readme.md)
+
+Runs [Ollama](https://ollama.com/) locally including the IBM [granite4.1:8b](https://ollama.com/library/granite4.1:8b) LLM.
+Models are pulled automatically at first startup.
+
 ## Resources
 
 - [Alpine linux CDN](https://dl-cdn.alpinelinux.org/alpine/) - for apk install packages
